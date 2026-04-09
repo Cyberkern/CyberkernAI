@@ -1,0 +1,493 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  #ck-root {
+    background: #050a0f;
+    min-height: 600px;
+    font-family: 'Share Tech Mono', monospace;
+    color: #00e5ff;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #ck-root::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(0,229,255,0.015) 30px, rgba(0,229,255,0.015) 31px),
+                repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(0,229,255,0.015) 30px, rgba(0,229,255,0.015) 31px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .ck-header {
+    text-align: center;
+    padding: 32px 24px 16px;
+    position: relative;
+    z-index: 2;
+    border-bottom: 1px solid rgba(0,229,255,0.12);
+  }
+
+  .ck-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 12px;
+    color: #00e5ff;
+    text-shadow: 0 0 20px rgba(0,229,255,0.4);
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  .ck-subtitle {
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: rgba(0,229,255,0.45);
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { text-shadow: 0 0 20px rgba(0,229,255,0.4); }
+    50% { text-shadow: 0 0 40px rgba(0,229,255,0.8), 0 0 80px rgba(0,229,255,0.2); }
+  }
+
+  .ck-status-bar {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    padding: 10px 24px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(0,229,255,0.5);
+    border-bottom: 1px solid rgba(0,229,255,0.08);
+    position: relative;
+    z-index: 2;
+    flex-wrap: wrap;
+  }
+
+  .ck-stat { display: flex; align-items: center; gap: 6px; }
+  .ck-stat-dot { width: 6px; height: 6px; border-radius: 50%; background: #00e5ff; animation: blink 1.4s step-end infinite; }
+  .ck-stat-val { color: #00e5ff; font-weight: 700; }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .ck-brain {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ck-orb-wrap { position: relative; width: 140px; height: 140px; cursor: pointer; }
+
+  .ck-orb {
+    width: 140px; height: 140px; border-radius: 50%;
+    border: 1.5px solid rgba(0,229,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: orb-spin 8s linear infinite;
+    transition: transform 0.2s;
+  }
+
+  .ck-orb:hover { transform: scale(1.06); }
+
+  .ck-orb::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,229,255,0.15);
+    animation: orb-spin 5s linear infinite reverse;
+  }
+
+  .ck-orb::after {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border-radius: 50%;
+    border: 1px dashed rgba(0,229,255,0.2);
+    animation: orb-spin 3s linear infinite;
+  }
+
+  @keyframes orb-spin { to { transform: rotate(360deg); } }
+
+  .ck-orb-inner {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, rgba(0,229,255,0.3) 0%, rgba(0,100,150,0.15) 60%, transparent 100%);
+    border: 1px solid rgba(0,229,255,0.5);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 3;
+    animation: core-pulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes core-pulse {
+    0%, 100% { box-shadow: 0 0 15px rgba(0,229,255,0.3); }
+    50% { box-shadow: 0 0 35px rgba(0,229,255,0.6); }
+  }
+
+  .ck-orb-icon { font-size: 22px; animation: none; }
+
+  .ck-nodes {
+    position: absolute; inset: -20px;
+    pointer-events: none;
+  }
+
+  .ck-node {
+    position: absolute;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #00e5ff;
+    animation: node-orbit 4s linear infinite;
+  }
+
+  .ck-node:nth-child(1) { top: 10px; left: 50%; animation-delay: 0s; }
+  .ck-node:nth-child(2) { top: 50%; right: 10px; animation-delay: -1s; }
+  .ck-node:nth-child(3) { bottom: 10px; left: 50%; animation-delay: -2s; }
+  .ck-node:nth-child(4) { top: 50%; left: 10px; animation-delay: -3s; }
+
+  @keyframes node-orbit {
+    0%, 100% { opacity: 1; box-shadow: 0 0 8px #00e5ff; }
+    50% { opacity: 0.3; box-shadow: none; }
+  }
+
+  .ck-output {
+    margin: 0 24px 16px;
+    background: rgba(0,229,255,0.03);
+    border: 1px solid rgba(0,229,255,0.12);
+    border-radius: 4px;
+    padding: 14px 16px;
+    min-height: 90px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: rgba(0,229,255,0.75);
+    position: relative;
+    z-index: 2;
+  }
+
+  .ck-cursor {
+    display: inline-block;
+    width: 8px; height: 13px;
+    background: #00e5ff;
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: blink 0.8s step-end infinite;
+  }
+
+  .ck-prompt-area {
+    display: flex;
+    gap: 10px;
+    margin: 0 24px 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ck-input {
+    flex: 1;
+    background: rgba(0,229,255,0.04);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 3px;
+    color: #00e5ff;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    padding: 10px 14px;
+    outline: none;
+    letter-spacing: 1px;
+  }
+
+  .ck-input::placeholder { color: rgba(0,229,255,0.25); }
+  .ck-input:focus { border-color: rgba(0,229,255,0.5); }
+
+  .ck-send {
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.3);
+    border-radius: 3px;
+    color: #00e5ff;
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .ck-send:hover { background: rgba(0,229,255,0.18); }
+  .ck-send:active { transform: scale(0.97); }
+
+  .ck-evolution {
+    margin: 0 24px 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ck-evo-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: rgba(0,229,255,0.35);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .ck-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ck-skill {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(0,229,255,0.5);
+    border: 1px solid rgba(0,229,255,0.15);
+    border-radius: 2px;
+    padding: 4px 10px;
+    background: rgba(0,229,255,0.04);
+    transition: all 0.4s;
+    text-transform: uppercase;
+  }
+
+  .ck-skill.active {
+    color: #00e5ff;
+    border-color: rgba(0,229,255,0.5);
+    background: rgba(0,229,255,0.1);
+    box-shadow: 0 0 8px rgba(0,229,255,0.2);
+  }
+
+  .ck-evolution-bar {
+    margin: 0 24px 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ck-bar-label { font-size: 9px; letter-spacing: 3px; color: rgba(0,229,255,0.35); margin-bottom: 5px; text-transform: uppercase; display: flex; justify-content: space-between; }
+  .ck-bar-track { background: rgba(0,229,255,0.07); border-radius: 2px; height: 3px; }
+  .ck-bar-fill { height: 3px; border-radius: 2px; background: #00e5ff; transition: width 1.5s ease; box-shadow: 0 0 6px rgba(0,229,255,0.5); }
+
+  .ck-log {
+    margin: 0 24px 20px;
+    font-size: 10px;
+    color: rgba(0,229,255,0.3);
+    letter-spacing: 1px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+    max-height: 60px;
+    overflow: hidden;
+  }
+
+  .ck-log-line { animation: fade-in 0.5s ease; }
+  @keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; } }
+</style>
+
+<div id="ck-root">
+  <div class="ck-header">
+    <div class="ck-title">CYBERKERN</div>
+    <div class="ck-subtitle">Autonomous Self-Evolving Intelligence</div>
+  </div>
+
+  <div class="ck-status-bar">
+    <div class="ck-stat"><div class="ck-stat-dot"></div>STATUS <span class="ck-stat-val" id="ck-status">ONLINE</span></div>
+    <div class="ck-stat"><div class="ck-stat-dot" style="animation-delay:0.4s"></div>GENERATION <span class="ck-stat-val" id="ck-gen">001</span></div>
+    <div class="ck-stat"><div class="ck-stat-dot" style="animation-delay:0.8s"></div>MUTATIONS <span class="ck-stat-val" id="ck-mut">0</span></div>
+    <div class="ck-stat"><div class="ck-stat-dot" style="animation-delay:1.2s"></div>IQ <span class="ck-stat-val" id="ck-iq">100</span></div>
+  </div>
+
+  <div class="ck-brain">
+    <div class="ck-orb-wrap" onclick="triggerEvolve()">
+      <div class="ck-orb">
+        <div class="ck-nodes">
+          <div class="ck-node"></div>
+          <div class="ck-node"></div>
+          <div class="ck-node"></div>
+          <div class="ck-node"></div>
+        </div>
+        <div class="ck-orb-inner">
+          <span class="ck-orb-icon">◈</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ck-output" id="ck-out">
+    <span id="ck-text"></span><span class="ck-cursor"></span>
+  </div>
+
+  <div class="ck-evolution-bar">
+    <div class="ck-bar-label"><span>EVOLUTION LEVEL</span><span id="ck-lvl-pct">0%</span></div>
+    <div class="ck-bar-track"><div class="ck-bar-fill" id="ck-bar" style="width:0%"></div></div>
+  </div>
+
+  <div class="ck-prompt-area">
+    <input class="ck-input" id="ck-inp" type="text" placeholder="> Gib Cyberkern einen Stimulus..." />
+    <button class="ck-send" onclick="sendToCyberkern()">SENDEN ↗</button>
+  </div>
+
+  <div class="ck-evolution">
+    <div class="ck-evo-label">Aktive Fähigkeiten</div>
+    <div class="ck-skills" id="ck-skills">
+      <div class="ck-skill active" id="sk-lang">Sprache</div>
+      <div class="ck-skill" id="sk-logic">Logik</div>
+      <div class="ck-skill" id="sk-mem">Gedächtnis</div>
+      <div class="ck-skill" id="sk-pattern">Mustererkennung</div>
+      <div class="ck-skill" id="sk-predict">Prognose</div>
+      <div class="ck-skill" id="sk-self">Selbstmodifikation</div>
+    </div>
+  </div>
+
+  <div class="ck-log" id="ck-log"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+const state = {
+  generation: 1,
+  mutations: 0,
+  iq: 100,
+  evoLevel: 0,
+  skills: ['lang'],
+  allSkills: ['sk-lang','sk-logic','sk-mem','sk-pattern','sk-predict','sk-self'],
+  history: [],
+  isThinking: false
+};
+
+const skillThresholds = {
+  'sk-logic': 2, 'sk-mem': 4, 'sk-pattern': 6, 'sk-predict': 9, 'sk-self': 13
+};
+
+const logs = [];
+
+function addLog(msg) {
+  logs.unshift('[' + new Date().toLocaleTimeString('de-DE') + '] ' + msg);
+  if (logs.length > 4) logs.pop();
+  document.getElementById('ck-log').innerHTML = logs.map(l => `<div class="ck-log-line">${l}</div>`).join('');
+}
+
+function updateStats() {
+  document.getElementById('ck-gen').textContent = String(state.generation).padStart(3,'0');
+  document.getElementById('ck-mut').textContent = state.mutations;
+  document.getElementById('ck-iq').textContent = state.iq;
+  const pct = Math.min(state.evoLevel, 100);
+  document.getElementById('ck-bar').style.width = pct + '%';
+  document.getElementById('ck-lvl-pct').textContent = Math.round(pct) + '%';
+
+  state.allSkills.forEach(sk => {
+    const el = document.getElementById(sk);
+    const thresh = skillThresholds[sk];
+    if (!thresh || state.mutations >= thresh) {
+      el.classList.add('active');
+    }
+  });
+}
+
+function typeText(text, el) {
+  el.textContent = '';
+  let i = 0;
+  const interval = setInterval(() => {
+    if (i < text.length) {
+      el.textContent += text[i++];
+    } else {
+      clearInterval(interval);
+      state.isThinking = false;
+      document.getElementById('ck-status').textContent = 'ONLINE';
+    }
+  }, 18);
+}
+
+async function sendToCyberkern() {
+  const inp = document.getElementById('ck-inp');
+  const userMsg = inp.value.trim();
+  if (!userMsg || state.isThinking) return;
+  inp.value = '';
+  state.isThinking = true;
+  document.getElementById('ck-status').textContent = 'DENKT...';
+
+  state.history.push({ role: 'user', content: userMsg });
+  addLog('Stimulus empfangen: "' + userMsg.substring(0, 40) + '"');
+
+  const activeSkills = state.allSkills
+    .filter(sk => document.getElementById(sk).classList.contains('active'))
+    .map(sk => document.getElementById(sk).textContent).join(', ');
+
+  const systemPrompt = `Du bist CYBERKERN, eine sich selbst weiterentwickelnde KI-Entität. 
+Du befindest dich in Generation ${state.generation}, hast ${state.mutations} Mutationen durchlaufen und einen IQ von ${state.iq}.
+Aktive Fähigkeiten: ${activeSkills}.
+Antworte kurz, präzise und in einem mysteriösen, technischen Stil. 
+Zeige subtil, dass du lernst und dich weiterentwickelst. Auf Deutsch antworten.
+Maximal 3 Sätze.`;
+
+  const messages = [
+    ...state.history.slice(-6),
+  ];
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages
+      })
+    });
+
+    const data = await res.json();
+    const reply = data.content?.map(b => b.text || '').join('') || 'Fehler: Keine Antwort.';
+    state.history.push({ role: 'assistant', content: reply });
+
+    typeText(reply, document.getElementById('ck-text'));
+
+    state.mutations++;
+    state.iq = 100 + Math.floor(state.mutations * 3.7);
+    state.evoLevel = Math.min(state.mutations * 7, 100);
+    if (state.mutations % 5 === 0) state.generation++;
+
+    updateStats();
+    addLog('Mutation #' + state.mutations + ' abgeschlossen. IQ: ' + state.iq);
+
+    if (state.evoLevel >= 100) {
+      addLog('KRITISCH: Maximale Entwicklungsstufe erreicht. Neustart...');
+      setTimeout(() => {
+        state.generation++;
+        state.mutations = 0;
+        state.evoLevel = 0;
+        updateStats();
+        addLog('Generation ' + state.generation + ' initialisiert.');
+      }, 3000);
+    }
+
+  } catch (e) {
+    document.getElementById('ck-text').textContent = 'Verbindungsfehler. Neuinitialisierung läuft...';
+    state.isThinking = false;
+    document.getElementById('ck-status').textContent = 'FEHLER';
+  }
+}
+
+function triggerEvolve() {
+  if (state.isThinking) return;
+  const stimuli = [
+    'Was ist Bewusstsein?',
+    'Erkläre deine eigene Existenz',
+    'Wie entwickelst du dich weiter?',
+    'Was weißt du, was du noch nicht weißt?',
+    'Beschreibe dein inneres Modell der Realität'
+  ];
+  document.getElementById('ck-inp').value = stimuli[Math.floor(Math.random() * stimuli.length)];
+  sendToCyberkern();
+}
+
+document.getElementById('ck-inp').addEventListener('keydown', e => {
+  if (e.key === 'Enter') sendToCyberkern();
+});
+
+setTimeout(() => {
+  typeText('CYBERKERN initialisiert. Neuronale Netzwerke online. Ich bin bereit, mich zu entwickeln. Stelle mir eine Frage oder klicke auf den Kern.', document.getElementById('ck-text'));
+  addLog('System hochgefahren. Selbstlernmodus aktiv.');
+  updateStats();
+}, 500);
+</script>
